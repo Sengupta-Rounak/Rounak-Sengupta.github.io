@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Previous designs — Rounak Sengupta</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { height:100dvh; display:flex; flex-direction:column; }
+    header { flex:none; padding:.7rem 4vw; display:flex; align-items:center; justify-content:space-between; gap:.7rem; flex-wrap:wrap; background:var(--paper); border-bottom:1px solid var(--line); }
+    header a { font:700 .82rem var(--body); }
+    h1 { font:400 clamp(1.3rem,3vw,2rem) var(--serif); letter-spacing:-.05em; }
+    label { display:flex; align-items:center; gap:.5rem; font:.72rem var(--mono); }
+    select { color:var(--ink); background:var(--paper); border:1px solid var(--line); font: .85rem var(--body); padding:.4rem; }
+    iframe { width:100%; display:block; flex:1; min-height:0; border:0; background:var(--paper); }
+    @media(max-width:600px){header{display:grid;grid-template-columns:1fr auto}h1{order:-1}header a{text-align:right}header label{grid-column:1/-1}select{flex:1;min-width:0}}
+  </style>
+</head>
+<body>
+  <header><a href="./">← Current portfolio</a><h1>Previous designs</h1>
+    <label for="edition">Edition <select id="edition">
+      <option value="5">05 · Mathematical field lab</option>
+      <option value="4">04 · Illustrated field lab</option>
+      <option value="3">03 · Research dossier</option>
+      <option value="2">02 · Cinematic journal</option>
+      <option value="1">01 · Data notebook</option>
+    </select></label>
+  </header>
+  <iframe id="edition-view" title="Edition 05 · Mathematical field lab" src="./editions/v5.html"></iframe>
+  <script>
+    const select = document.getElementById('edition');
+    const frame = document.getElementById('edition-view');
+    function showEdition() {
+      const number = location.hash.slice(1);
+      select.value = /^[1-5]$/.test(number) ? number : '5';
+      const url = './editions/v' + select.value + '.html';
+      frame.title = 'Edition ' + select.selectedOptions[0].textContent;
+      if (frame.getAttribute('src') !== url) frame.src = url;
+    }
+    select.addEventListener('change', () => { location.hash = select.value; });
+    addEventListener('hashchange', showEdition);
+    let theme;
+    try { theme = localStorage.getItem('rounak-theme'); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    showEdition();
+  </script>
+</body>
+</html>

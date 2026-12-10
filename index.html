@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Rounak Sengupta’s portfolio of mathematics, data science and AI. Explore work on road vision, model disagreement and evidence-grounded research.">
+  <title>Rounak Sengupta — Data Science, AI &amp; Mathematics</title>
+  <script>
+    try {
+      const stored = localStorage.getItem('rounak-theme');
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(stored) ? stored :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (error) {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="preload" href="./assets/type/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./content.js"></script>
+  <script defer src="./script.js"></script>
+  <script defer src="./visuals.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="#top" aria-label="Rounak Sengupta, home"><span class="monogram" aria-hidden="true">RS</span><span class="brand-text">Rounak Sengupta</span></a>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#projects">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#lab">Lab</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-switch" id="theme-switch" type="button" aria-label="Switch to dark theme with a sunset"><span class="dial" aria-hidden="true"></span><span id="theme-action">Sunset</span></button>
+        <button type="button" class="menu-button" id="menu-switch" aria-controls="main-nav" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+  <canvas class="cursor-plane" id="cursor-plane" aria-hidden="true"></canvas>
+  <div class="sky-pass" id="sky-pass" aria-hidden="true" hidden>
+    <div class="pass-night"></div><div class="pass-dusk"></div><div class="pass-stars"></div><div class="pass-sun"></div><div class="pass-land"></div>
+  </div>
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="sky-grain"></div><div class="hero-stars"></div>
+        <div class="sun-position"><div class="sun-ring"></div><div class="sun-disc"></div></div>
+        <canvas id="terrain"></canvas>
+      </div>
+      <div class="hero-content wrap">
+        <div class="hero-intro">
+          <p class="eyebrow place"><span class="compass" aria-hidden="true">✳</span> Kolkata, India <span class="dash"></span> 22.57° N, 88.36° E</p>
+          <h1 id="hero-name"><span>Rounak</span> <em>Sengupta<span class="name-dot">.</span></em></h1>
+          <p class="disciplines">Data science <i>×</i> AI <i>×</i> Mathematics</p>
+          <p class="lede">I measure what happens when a model leaves the notebook. Sometimes that starts with a road camera. Sometimes it starts with two models that disagree.</p>
+          <a class="ink-button" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="math-note" aria-hidden="true"><span class="note-guide"></span><i>z = sin(x + t) cos(y)</i><i>+ ½ sin(2y − t)</i></div>
+      </div>
+      <div class="hero-key wrap">
+        <span class="figure-name"><b>Fig. 01</b> <span>/</span> Harmonic landscape</span>
+        <span class="coordinates" id="coordinates">x — &nbsp; y —</span>
+        <button class="motion-button" id="motion-button" type="button" aria-pressed="false"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span id="motion-label">Pause motion</span></button>
+      </div>
+    </section>
+
+    <section id="projects" class="section work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow section-tag"><span class="index-mark" aria-hidden="true"></span> Selected work</p><h2 id="work-title">A map of <em>my work.</em></h2></div>
+          <p class="side-copy">Pick a point to see what I built. Each position tells you the kind of data I used and how far the work has gone.</p>
+        </div>
+        <div class="map-tools">
+          <div class="switch-row" role="group" aria-label="Project view"><button type="button" data-view="plot" aria-pressed="true">Plot</button><button type="button" data-view="index" aria-pressed="false">Index</button></div>
+          <label class="select-inline">Field <select id="work-filter"><option value="all">All fields</option><option value="vision">Vision &amp; edge</option><option value="research">Research</option><option value="systems">Decision systems</option><option value="agents">Agentic AI</option></select></label>
+        </div>
+        <div class="work-spread">
+          <div class="catalogue">
+            <div id="project-plot" role="group" aria-label="Projects plotted by data type and stage">
+              <span class="plot-axis-title">Stage ↑</span>
+              <div class="plot-body">
+                <div class="y-labels" aria-hidden="true"><span>Completed</span><span>Prototype</span><span>Hackathon</span><span>Research</span></div>
+                <div class="data-field" id="data-field"></div>
+                <div class="x-labels" aria-hidden="true"><span>Images</span><span>Audio/video</span><span>Records</span><span>Text</span></div>
+              </div>
+              <span class="plot-axis-title at-end">Input type →</span>
+            </div>
+            <div id="project-index" role="group" aria-label="Project index" hidden></div>
+          </div>
+          <article class="project-note" aria-live="polite" aria-atomic="true">
+            <div class="note-meta"><span id="work-number">01 / 06</span><span id="work-stage">Images · Prototype</span></div>
+            <div class="note-heading"><h3 id="work-heading">A road, a camera and a Pi.</h3><span id="work-sticker" class="sticker camera" aria-hidden="true"></span></div>
+            <p id="work-copy">I built the Flask dashboard for a real-time road anomaly detector on a Raspberry Pi 4.</p>
+            <div class="work-figure"><strong id="work-figure">14.66 FPS</strong><span id="figure-label">INT8 model benchmark on a Raspberry Pi 4</span></div>
+            <button class="text-link" id="read-project" type="button">Read project notes <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
+        <noscript><p>Selected work includes Real-Time Road Anomaly Detection, D-VLOG, Dynamic Aid Optimization, VectorBrief / SEARCH AI, CareerPilot AI and graph-based research on SciFact.</p></noscript>
+      </div>
+    </section>
+
+    <section id="research" class="section research" aria-labelledby="research-title">
+      <div class="wrap">
+        <p class="eyebrow section-tag"><span class="index-mark" aria-hidden="true"></span> Research notebook / D-VLOG</p>
+        <div class="research-spread">
+          <div class="research-intro"><h2 id="research-title">When sound<br>and picture<br><em>disagree.</em></h2>
+            <p>A model listens to a vlog. Another watches it. I wanted to know whether the gap between their predictions could help me spot a mistake.</p>
+            <button type="button" id="read-study" class="text-link">Read study notes <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="research-figure">
+            <div class="switch-row research-switch" role="group" aria-label="Research figure"><button type="button" data-research="outcomes" aria-pressed="true">Outcomes</button><button type="button" data-research="signals" aria-pressed="false">Error signals</button><button type="button" data-research="models" aria-pressed="false">Models</button></div>
+            <div id="research-display" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="eyebrow section-tag"><span class="index-mark" aria-hidden="true"></span> About me</p>
+        <div class="about-spread">
+          <div class="author"><h2 id="about-title">I came here<br><em>through maths.</em></h2>
+            <p class="author-lead">I liked the part of a proof where you find out which assumption is doing the work. I ask a similar question of the models I build now.</p>
+            <p>I’m based in Kolkata. My notebooks tend to fill up with error cases, timing measurements and sketches of the next experiment.</p>
+            <div class="author-sign">Rounak <span aria-hidden="true">↗</span></div>
+          </div>
+          <div class="journey" id="journey">
+            <div class="journey-top"><h3>Academic route</h3><button type="button" class="sticker draggable tram" aria-label="Kolkata tram sticker. Drag or use arrow keys to move, press Home to reset." title="Move the tram · drag or use arrow keys"></button></div>
+            <ol class="route">
+              <li><span>Expected June 2027</span><strong>St. Xavier’s College, Kolkata</strong><p>M.Sc. in Data Science</p></li>
+              <li><span>In progress</span><strong>IIT Madras</strong><p>BS in Data Science and Applications</p></li>
+              <li><span>2025</span><strong>University of Calcutta</strong><p>B.Sc. in Mathematics</p></li>
+              <li><span>School</span><strong>Kendriya Vidyalaya IIT Kharagpur</strong><p>National Children’s Science Congress, 2014 and 2015. Appeared for INMO in 2017.</p></li>
+            </ol>
+          </div>
+        </div>
+        <div class="tools-line"><span class="small-label">In my notebooks</span><p>Python · R · SQL · scikit-learn · OpenCV · TensorFlow Lite · FastAPI · Flask · Streamlit · Firebase</p></div>
+      </div>
+    </section>
+
+    <section id="lab" class="section lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <p class="eyebrow section-tag"><span class="index-mark" aria-hidden="true"></span> Experimental design</p>
+        <div class="section-head"><h2 id="lab-title">The first <em>experiment.</em></h2><p class="side-copy">Give me a signal and a constraint. This is where I’d start measuring.</p></div>
+        <div class="lab-spread">
+          <div class="lab-input">
+            <label for="signal-select">I’m working with</label>
+            <select id="signal-select"><option value="images">Road images</option><option value="multimodal">Audio and video</option><option value="tabular">Operational records</option><option value="text">Documents</option></select>
+            <label for="constraint-select">and I care most about</label>
+            <select id="constraint-select"><option value="edge">Speed on device</option><option value="trust">Trust and uncertainty</option><option value="shift">Changing conditions</option><option value="explain">Traceable explanations</option></select>
+          </div>
+          <div class="lab-output" aria-live="polite" aria-atomic="true">
+            <div class="lab-result"><span class="small-label">Start with</span><h3 id="plan-model">Compact detector</h3></div>
+            <p id="plan-copy"></p>
+            <dl><dt>Measure</dt><dd id="plan-metric">mAP + FPS</dd><dt>Check</dt><dd id="plan-checks"></dd></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="contact-rings" aria-hidden="true"></div>
+      <div class="wrap contact-spread">
+        <div><p class="eyebrow section-tag"><span class="index-mark" aria-hidden="true"></span> Correspondence</p><h2 id="contact-title">What are you<br><em>working on?</em></h2></div>
+        <div class="contact-write"><p>A question you can’t quite phrase yet is a good place to start. Choose a topic and put the first few lines in your own words.</p>
+          <label class="select-inline">Topic <select id="contact-topic"><option value="research">Research</option><option value="project">A project</option><option value="role">An opportunity</option></select></label>
+          <button type="button" class="ink-button" id="prepare-note">Draft a note <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> Rounak Sengupta</span><a href="./designs.html">Previous designs</a><a href="#top">Back to the horizon ↑</a></footer>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close" aria-label="Close project notes">×</button></form><p id="dialog-meta" class="eyebrow"></p><h2 id="dialog-title"></h2><p class="dialog-intro" id="dialog-note"></p><h3>The build</h3><p id="dialog-build"></p><h3>What I learned</h3><p id="dialog-finding"></p><p class="dialog-tools" id="dialog-tools"></p></dialog>
+  <dialog id="note-dialog" aria-labelledby="note-title"><form method="dialog"><button class="close" aria-label="Close note">×</button></form><p class="eyebrow">Correspondence</p><h2 id="note-title">Your first <em>note.</em></h2><label for="message-text">Edit your draft, then copy it into your message.</label><textarea id="message-text" rows="8"></textarea><button type="button" id="copy-note" class="ink-button">Copy note <span aria-hidden="true">↗</span></button><span id="copy-status" role="status"></span></dialog>
+</body>
+</html>
