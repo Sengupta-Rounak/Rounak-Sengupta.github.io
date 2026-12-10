@@ -10,9 +10,7 @@ The interface is built with semantic HTML, modern CSS and vanilla JavaScript. It
 
 The opening scene is a live mathematical landscape generated from
 
-\[
-z = \sin(x+t)\cos(y) + \frac{1}{2}\sin(2y-t)
-\]
+\[z = \sin(x+t)\cos(y) + \frac{1}{2}\sin(2y-t)\]
 
 The surface changes over time while a Cartesian plane tracks the pointer. Nearby particles connect to the cursor and display its current coordinates. Together, these elements introduce the three themes that run through the portfolio.
 
